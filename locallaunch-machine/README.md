@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LocalLaunch Machine
 
-## Getting Started
+**Your next 30 days of marketing are done.**
 
-First, run the development server:
+LocalLaunch Machine is an automated marketing-generation platform for small, local, and
+service businesses. A customer fills out a guided business profile once, and the platform
+turns that into a complete monthly marketing pack: social posts, video/reel concepts,
+advertisement concepts, email and SMS content, a review-response library, branded graphics,
+and a full content calendar — bundled into downloadable PDF/CSV/ZIP files.
+
+This is not a chatbot wrapper. The product is a completed marketing month, produced by a
+structured, staged AI pipeline grounded strictly in the business's own information.
+
+## Stack
+
+- **App**: Next.js 16 (App Router), TypeScript, React 19, Tailwind CSS v4
+- **Database / Auth / Storage**: Supabase (Postgres, Row Level Security, private Storage
+  buckets, email/password auth)
+- **Payments**: Stripe (Checkout, Billing, Customer Portal, webhooks)
+- **AI**: Anthropic Claude via a replaceable provider abstraction (`lib/ai/provider.ts`)
+- **Email**: Resend via a replaceable provider abstraction (`lib/email/provider.ts`)
+- **Graphics**: `@napi-rs/canvas` (server-side PNG rendering, bundled webfonts)
+- **PDF / CSV / ZIP**: `pdf-lib`, hand-rolled CSV writer, `archiver`
+- **Tests**: Vitest (unit/logic), a real Postgres-backed RLS isolation test
+
+## Documentation
+
+| Doc | What it's for |
+| --- | --- |
+| [`ARCHITECTURE.md`](./ARCHITECTURE.md) | System design, data model, generation pipeline, key decisions |
+| [`SETUP.md`](./SETUP.md) | Exact steps to configure Supabase, Stripe, Anthropic, Resend, and env vars |
+| [`DEPLOYMENT.md`](./DEPLOYMENT.md) | Deploying to Vercel + Supabase, cron/webhook configuration |
+| [`TESTING.md`](./TESTING.md) | How to run the test suite, including the RLS isolation test |
+| [`BUILD_STATUS.md`](./BUILD_STATUS.md) | Live status: what's built, in progress, and blocked |
+| [`LAUNCH_CHECKLIST.md`](./LAUNCH_CHECKLIST.md) | Pre-launch checklist for going to production |
+
+## Local development
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in real values — see SETUP.md
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run typecheck   # tsc --noEmit
+npm run lint         # eslint
+npm run test         # vitest
+npm run build         # production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+app/
+  (marketing)/        Public site: homepage, pricing, legal, industries
+  (auth)/              Login, register, reset password, email verification
+  onboarding/           Multi-step business/brand profile wizard
+  dashboard/            Customer app: calendar, content, graphics, billing, settings
+  admin/                Admin metrics, user lookup, generation job monitor
+  api/                  Route handlers (Stripe, onboarding, campaigns, content, cron)
+config/
+  plans.ts              Single source of truth for pricing + plan entitlements
+lib/
+  ai/                   Provider abstraction, prompts, schemas, QC, pipeline
+  stripe/                Checkout/portal helpers, webhook handlers
+  jobs/                  Resumable generation-job pipeline runner
+  graphics/, pdf/, exports/   Branded PNGs, marketing-plan PDF, CSV, ZIP
+  supabase/              Browser/server/admin Supabase clients
+  campaigns/, dashboard/, admin/, onboarding/, email/, storage/, auth/
+supabase/
+  migrations/            Full schema + RLS policies
+  tests/                  RLS isolation test (runs against real Postgres)
+components/
+  ui/                    shadcn-style primitives
+  marketing/, auth/, onboarding/, dashboard/, admin/, emails/
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Product philosophy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+LocalLaunch Machine is not selling AI credits — it's selling a completed month of
+marketing. The interface hides AI/technical terminology ("Build Marketing Pack," not "Run
+Generation"), grounds every generated claim strictly in what the business actually
+provided (see the brand-safety rules in `lib/ai/prompts.ts`), and treats billing state,
+row-level security, and idempotent webhook handling as first-class requirements, not
+afterthoughts.
