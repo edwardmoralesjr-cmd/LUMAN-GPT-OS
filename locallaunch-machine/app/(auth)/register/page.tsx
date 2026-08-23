@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { RegisterForm } from "@/components/auth/register-form";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -13,7 +14,9 @@ export default function RegisterPage() {
         <CardDescription>Start building your marketing month.</CardDescription>
       </CardHeader>
       <CardContent>
-        <RegisterForm />
+        <Suspense>
+          <RegisterForm />
+        </Suspense>
         <p className="mt-6 text-center text-sm text-slate-500">
           Already have an account?{" "}
           <Link href="/login" className="font-medium text-brand-700 hover:underline">
