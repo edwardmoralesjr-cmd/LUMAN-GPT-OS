@@ -6,7 +6,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 
 export const metadata: Metadata = { title: "Sign in" };
 
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
+  const registerHref = next ? `/register?next=${encodeURIComponent(next)}` : "/register";
+
   return (
     <Card>
       <CardHeader>
@@ -19,7 +26,7 @@ export default function LoginPage() {
         </Suspense>
         <p className="mt-6 text-center text-sm text-slate-500">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="font-medium text-brand-700 hover:underline">
+          <Link href={registerHref} className="font-medium text-brand-700 hover:underline">
             Create one
           </Link>
         </p>

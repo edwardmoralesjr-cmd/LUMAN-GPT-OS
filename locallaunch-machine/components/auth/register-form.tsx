@@ -33,8 +33,9 @@ export function RegisterForm() {
     setSubmitting(true);
     const supabase = createClient();
     const plan = searchParams.get("plan");
+    const next = searchParams.get("next");
 
-    const nextPath = plan ? `/checkout/start?plan=${plan}` : "/onboarding";
+    const nextPath = next || (plan ? `/checkout/start?plan=${plan}` : "/onboarding");
 
     const { data, error } = await supabase.auth.signUp({
       email: values.email,
