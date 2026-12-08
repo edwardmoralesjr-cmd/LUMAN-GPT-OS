@@ -455,3 +455,10 @@ Open Roseborn vault
 ## Safety Reminder
 
 Keep private/sensitive information out of this repository and out of any Custom GPT connected to it. Each deployment file contains strict safety boundaries appropriate to its domain. Always follow those boundaries when using the GPTs.
+
+
+## LUMAN Academy integration documentation — 2026-12-08
+
+Module: `LUMAN_OS/academy/`
+
+Read `instructions.md`, `deployment_instructions.md`, `integration_contract.md`, `test_prompts.md` and `changelog.md` for the three-course Academy and its private progress-summary boundary. The application includes synthetic training and a 90-day development pathway. External Academy-to-LUMAN-OS synchronization is not active: a private authenticated receiver, scoped transport and verified readback remain implementation work. This module contains no learner records and does not activate a bridge.

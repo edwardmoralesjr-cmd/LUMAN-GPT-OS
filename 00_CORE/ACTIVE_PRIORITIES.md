@@ -145,3 +145,8 @@ and reconcile Visionary's exact 14-track sequence before the next final release-
 
 Last synchronized: 2026-08-19 America/Chicago
 Freshness basis: LUMAN Boot + Retrieval + Master Work Sync 2026-08-19
+
+
+## Academy development update — 2026-12-08
+
+Maintain the three-course Academy as an independent learning system. Use `LUMAN_OS/academy/integration_contract.md` to guide a future private learning-summary connection. Verify the receiving application, account mapping, scoped authentication, idempotent delivery and authenticated readback before claiming external synchronization. Keep private learning evidence and employer material out of this repository. The ten Operations Laboratory tools remain concept roadmaps; their implementation requires bounded evaluations. This update does not reorder unrelated creative priorities or activate dormant bridge infrastructure.
