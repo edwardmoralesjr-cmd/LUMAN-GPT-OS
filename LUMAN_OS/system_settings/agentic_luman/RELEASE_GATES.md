@@ -1,0 +1,7 @@
+# Controlled release gates
+
+1. Preserve archived baselines; stage one approved source revision in a new local output folder. Record file integrity and source revision. Use a dedicated local, single-owner folder; do not use a live vault or synchronized folder for staging.
+2. Validate exact pinned inputs, expected changes, every link, regeneration, rejected inputs, prior vault preservation and reselecting an already verified prior copy. Test the supported filesystem and Obsidian version with the owner. Linux or file-only tests do not qualify Windows or macOS.
+3. Separate authoring and review. Report accuracy, review failures and rework, reproducibility, elapsed effort, human interventions and known spend or unmetered usage. Do not claim platform-enforced isolation or race-safe unattended operation without verification.
+4. Public release requires an exact sanitized diff, current repository preimages, independent review and the owner's express approval. A branch in a public repository is public. Do not publish run logs, generated outputs or private evidence with the diff.
+5. Expanded source scope, private data, spending, permissions, remote writes, automation and production deployment all require separate authorization. Rollback selects the prior verified local copy; Git rollback uses a separately approved revert, not history rewriting. Stop on missing evidence or unexplained access, state or file changes.
