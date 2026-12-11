@@ -62,7 +62,7 @@ Grand Generals remains Active Building and is queued to return to the deep-build
 
 | Program | Current State | Primary Source | Immediate Gate |
 |---|---|---|---|
-| LUMAN OS | Foundation / Deployment | `LUMAN_OS/`, `00_CORE/` | Bootstrap Bridge V1, enable Cloudflare Access, then production-validate private reads |
+| LUMAN OS | Foundation | `LUMAN_OS/`, `00_CORE/` | Keep Bridge V1 dormant per SYS-010; reassess only if an authenticated always-on bridge is needed and separately approved |
 | Visionary | Active Shipping | Lucid Syntax sources | Build verified release-assembly packet |
 | Infinite Bloom Source Codex | Active Building | Infinite Bloom manuscript sources | Reconcile one canon-safe twelve-dragon manuscript |
 | Roseborn Universe | Active Building | Active 21-book architecture plus Canon Guardian | Sync numbering into story bible and continuity |
@@ -75,6 +75,8 @@ Grand Generals remains Active Building and is queued to return to the deep-build
 | Life OS | Foundation | `LUMAN_OS/life_os/` | Build Daily Embodied Action loop |
 
 ## LUMAN Deployment State
+
+The following deployment details are historical build notes, not an activation instruction or evidence of current production state. SYS-010 and the active priorities keep the Cloudflare bridge dormant.
 
 ```text
 HUD V1 ........................ MERGED / AWAITING PRODUCTION ROUTE VERIFICATION
@@ -199,7 +201,7 @@ One canon-safe manuscript reconciles the Foundation Chapter, twelve-dragon seque
 
 The sovereignty integration gate is no longer the portfolio blocker. The Human Sovereignty Constitution, Guardian, command routing, and core governance surfaces are installed; governance maintenance should not become a permanent fourth strategic front.
 
-The current LUMAN blocker is deployment configuration outside Git history: protected GitHub Actions environment values, Cloudflare Access activation, Access JWT application configuration, least-privilege private/live-source credentials, and production validation.
+Bridge deployment configuration is a prerequisite only if the dormant SYS-010 path is reconsidered. It is not a blocker for unrelated LUMAN work.
 
 The Roseborn architecture no longer blocks series-level planning. The missing original 20-book list remains a non-blocking historical source gap.
 
@@ -239,5 +241,5 @@ Owner: LUMAN OS System Settings
 ## Recommended Next Move
 
 ```text
-Configure the protected GitHub Actions environment `luman-bridge-production` with the four Stage 1 values, then run `Bootstrap LUMAN Bridge` without any private-source credentials. After the Worker hostname exists, enable Cloudflare Access before Stage 2 activation.
+Keep the Cloudflare bridge dormant. Revisit SYS-010 only if there is a demonstrated need and explicit owner approval. This record does not authorize a workflow run, credential access, or deployment.
 ```
